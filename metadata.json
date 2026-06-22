@@ -1,0 +1,6 @@
+{
+  "name": "FlowPublish",
+  "description": "Plataforma inclusiva de compartilhamento de publicações com recursos avançados de acessibilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

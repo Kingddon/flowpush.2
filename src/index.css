@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-50: #edf8f8;
+  --color-indigo-100: #d2eded;
+  --color-indigo-200: #a7dbdb;
+  --color-indigo-300: #71bebe;
+  --color-indigo-400: #59BFBF;
+  --color-indigo-500: #59BFBF;
+  --color-indigo-600: #45a4a4;
+  --color-indigo-700: #358282;
+  --color-indigo-800: #276262;
+  --color-indigo-900: #1a4242;
+  --color-indigo-950: #0a1b1b;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Custom fonts & layouts for Accessibility Options */
+html.font-size-small,
+.font-size-small {
+  font-size: 13px !important;
+}
+
+html.font-size-normal,
+.font-size-normal {
+  font-size: 16px !important;
+}
+
+html.font-size-large,
+.font-size-large {
+  font-size: 19px !important;
+}
+
+html.font-size-xlarge,
+.font-size-xlarge {
+  font-size: 22px !important;
+}
+
+/* Dyslexia Reader Helper Mode */
+.dyslexia-reader {
+  font-family: 'Courier New', 'Baskerville', 'Comic Sans MS', sans-serif !important;
+  letter-spacing: 0.14em !important;
+  word-spacing: 0.18em !important;
+  line-height: 1.95 !important;
+}
+
+.dyslexia-reader h1,
+.dyslexia-reader h2,
+.dyslexia-reader h3,
+.dyslexia-reader h4,
+.dyslexia-reader h5,
+.dyslexia-reader h6 {
+  letter-spacing: 0.14em !important;
+  font-family: 'Courier New', 'Baskerville', 'Comic Sans MS', sans-serif !important;
+}
+
+/* Daltonismo Filters (Requires embedded in-app SVGs to resolve url elements) */
+.colorblind-deuteranopia {
+  filter: url(#deuteranopia-filter) !important;
+  -webkit-filter: url(#deuteranopia-filter) !important;
+}
+
+.colorblind-protanopia {
+  filter: url(#protanopia-filter) !important;
+  -webkit-filter: url(#protanopia-filter) !important;
+}
+
+.colorblind-tritanopia {
+  filter: url(#tritanopia-filter) !important;
+  -webkit-filter: url(#tritanopia-filter) !important;
+}
+
+/* High Contrast mode styles to override backgrounds and text color */
+.high-contrast-mode {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.high-contrast-mode .post-card,
+.high-contrast-mode header,
+.high-contrast-mode form {
+  border: 3px solid #000000 !important;
+  box-shadow: none !important;
+  border-radius: 0px !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.high-contrast-mode button,
+.high-contrast-mode input,
+.high-contrast-mode textarea {
+  border: 2px solid #000000 !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+.high-contrast-mode h1,
+.high-contrast-mode h2,
+.high-contrast-mode h3,
+.high-contrast-mode p,
+.high-contrast-mode span {
+  color: #000000 !important;
+}
+
+.high-contrast-mode .text-transparent {
+  background-image: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  color: #000000 !important;
+}
+
+/* Custom slow rotation elements */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}
+
+/* ==========================================================================
+   TEMA SÉPIA (Leitura Confortável - Estilo Apple Books / Kindle)
+   ========================================================================== */
+.color-theme-sepia,
+.color-theme-sepia body {
+  background-color: #f7f3e8 !important;
+  background-image: none !important;
+  color: #3d2f1f !important;
+}
+
+.color-theme-sepia .post-card,
+.color-theme-sepia header,
+.color-theme-sepia form,
+.color-theme-sepia .bg-white,
+.color-theme-sepia .bg-slate-900,
+.color-theme-sepia .bg-neutral-800,
+.color-theme-sepia .bg-neutral-100,
+.color-theme-sepia .bg-slate-900\/40,
+.color-theme-sepia .bg-neutral-50\/50,
+.color-theme-sepia .bg-indigo-50 {
+  background-color: #fcfaf2 !important;
+  border-color: #e6dfcd !important;
+  color: #3d2f1f !important;
+  box-shadow: 0 4px 20px -2px rgba(139, 117, 93, 0.08) !important;
+}
+
+.color-theme-sepia h1,
+.color-theme-sepia h2,
+.color-theme-sepia h3,
+.color-theme-sepia h4,
+.color-theme-sepia p,
+.color-theme-sepia span,
+.color-theme-sepia label,
+.color-theme-sepia textarea,
+.color-theme-sepia input,
+.color-theme-sepia strong,
+.color-theme-sepia b,
+.color-theme-sepia li,
+.color-theme-sepia div {
+  color: #3d2f1f;
+}
+
+.color-theme-sepia h1,
+.color-theme-sepia h2,
+.color-theme-sepia h3,
+.color-theme-sepia h4 {
+  color: #2b1f13 !important;
+}
+
+.color-theme-sepia .text-neutral-500,
+.color-theme-sepia .text-slate-400,
+.color-theme-sepia .text-neutral-400,
+.color-theme-sepia .text-neutral-600,
+.color-theme-sepia .text-slate-300 {
+  color: #75624e !important;
+}
+
+.color-theme-sepia .text-indigo-600,
+.color-theme-sepia .text-indigo-400,
+.color-theme-sepia .text-indigo-500 {
+  color: #8c6239 !important;
+}
+
+.color-theme-sepia button,
+.color-theme-sepia .bg-indigo-600,
+.color-theme-sepia .bg-indigo-500 {
+  background-color: #8c6239 !important;
+  color: #ffffff !important;
+  border-color: #734f2d !important;
+}
+
+.color-theme-sepia button:hover,
+.color-theme-sepia .bg-indigo-600:hover,
+.color-theme-sepia .bg-indigo-500:hover {
+  background-color: #734f2d !important;
+}
+
+.color-theme-sepia input,
+.color-theme-sepia textarea,
+.color-theme-sepia select {
+  background-color: #fcfaf2 !important;
+  border: 1px solid #e6dfcd !important;
+  color: #3d2f1f !important;
+}
+
+.color-theme-sepia input::placeholder,
+.color-theme-sepia textarea::placeholder {
+  color: #a39281 !important;
+}
+
+/* ==========================================================================
+   TEMA VERDE (Leitura Confortável - Orgânico & Conforto Visual)
+   ========================================================================== */
+.color-theme-lightgreen,
+.color-theme-lightgreen body {
+  background-color: #f3f6f0 !important;
+  background-image: none !important;
+  color: #1b321c !important;
+}
+
+.color-theme-lightgreen .post-card,
+.color-theme-lightgreen header,
+.color-theme-lightgreen form,
+.color-theme-lightgreen .bg-white,
+.color-theme-lightgreen .bg-slate-900,
+.color-theme-lightgreen .bg-neutral-800,
+.color-theme-lightgreen .bg-neutral-100,
+.color-theme-lightgreen .bg-slate-900\/40,
+.color-theme-lightgreen .bg-neutral-50\/50,
+.color-theme-lightgreen .bg-indigo-50 {
+  background-color: #fafcf8 !important;
+  border-color: #d6decb !important;
+  color: #1b321c !important;
+  box-shadow: 0 4px 20px -2px rgba(46, 125, 50, 0.08) !important;
+}
+
+.color-theme-lightgreen h1,
+.color-theme-lightgreen h2,
+.color-theme-lightgreen h3,
+.color-theme-lightgreen h4,
+.color-theme-lightgreen p,
+.color-theme-lightgreen span,
+.color-theme-lightgreen label,
+.color-theme-lightgreen textarea,
+.color-theme-lightgreen input,
+.color-theme-lightgreen strong,
+.color-theme-lightgreen b,
+.color-theme-lightgreen li,
+.color-theme-lightgreen div {
+  color: #1b321c;
+}
+
+.color-theme-lightgreen h1,
+.color-theme-lightgreen h2,
+.color-theme-lightgreen h3,
+.color-theme-lightgreen h4 {
+  color: #112212 !important;
+}
+
+.color-theme-lightgreen .text-neutral-500,
+.color-theme-lightgreen .text-slate-400,
+.color-theme-lightgreen .text-neutral-400,
+.color-theme-lightgreen .text-neutral-600,
+.color-theme-lightgreen .text-slate-300 {
+  color: #4e654f !important;
+}
+
+.color-theme-lightgreen .text-indigo-600,
+.color-theme-lightgreen .text-indigo-400,
+.color-theme-lightgreen .text-indigo-500 {
+  color: #2d5e35 !important;
+}
+
+.color-theme-lightgreen button,
+.color-theme-lightgreen .bg-indigo-600,
+.color-theme-lightgreen .bg-indigo-500 {
+  background-color: #2d5e35 !important;
+  color: #ffffff !important;
+  border-color: #214627 !important;
+}
+
+.color-theme-lightgreen button:hover,
+.color-theme-lightgreen .bg-indigo-600:hover,
+.color-theme-lightgreen .bg-indigo-500:hover {
+  background-color: #214627 !important;
+}
+
+.color-theme-lightgreen input,
+.color-theme-lightgreen textarea,
+.color-theme-lightgreen select {
+  background-color: #fafcf8 !important;
+  border: 1px solid #d6decb !important;
+  color: #1b321c !important;
+}
+
+.color-theme-lightgreen input::placeholder,
+.color-theme-lightgreen textarea::placeholder {
+  color: #7d967e !important;
+}
+
+/* Lucide and other icon normalization in custom themes */
+.color-theme-sepia svg:not(.pointer-events-none),
+.color-theme-lightgreen svg:not(.pointer-events-none) {
+  stroke: currentColor !important;
+}
+
+/* ==========================================================================
+   MODO ESCURO CUSTOMIZADO (Solarized Dark: Fundo #002B36, Bordas #333333, Texto #839496)
+   ========================================================================== */
+.dark,
+.dark body,
+html.dark,
+html.dark body {
+  background-color: #002B36 !important;
+  color: #839496 !important;
+  background-image: none !important;
+}
+
+/* General Typography overrides in Custom Dark mode */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark p,
+.dark span,
+.dark a,
+.dark b,
+.dark strong,
+.dark select,
+.dark option,
+.dark label,
+.dark li,
+.dark textarea,
+.dark input {
+  color: #839496 !important;
+}
+
+.dark h1,
+.dark h2,
+.dark h3 {
+  color: #93a1a1 !important;
+}
+
+/* Icons, helper elements and SVG vectors in dark mode */
+.dark svg:not(.pointer-events-none) {
+  stroke: #839496 !important;
+}
+
+/* Borders in Custom Dark mode */
+.dark *,
+.dark .border,
+.dark .border-neutral-200,
+.dark .border-slate-800,
+.dark .border-white\/5,
+.dark .border-neutral-200\/50,
+.dark .border-neutral-100 {
+  border-color: #333333 !important;
+}
+
+/* Post Cards, headers, panels, forms, sheets etc, in custom dark mode */
+.dark .post-card,
+.dark header,
+.dark form,
+.dark .bg-white,
+.dark .bg-slate-900,
+.dark .bg-[#141417],
+.dark .bg-slate-900\/40,
+.dark .bg-neutral-800,
+.dark .bg-neutral-100,
+.dark .bg-neutral-50\/50,
+.dark .bg-slate-950,
+.dark .bg-indigo-50,
+.dark .bg-indigo-500\/10,
+.dark .shadow-inner {
+  background-color: #002B36 !important;
+  border-color: #333333 !important;
+  color: #839496 !important;
+}
+
+/* Input text blocks in Custom Dark mode */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #002B36 !important;
+  border-color: #333333 !important;
+  color: #839496 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #586e75 !important;
+}
+
+/* Active buttons/primary accents mapped correctly to Teal #59BFBF */
+.dark .bg-indigo-600,
+.dark .bg-indigo-500,
+.dark button.bg-indigo-600,
+.dark button.bg-indigo-500 {
+  background-color: #59BFBF !important;
+  color: #002B36 !important;
+  border-color: #333333 !important;
+}
+
+.dark .bg-indigo-600:hover,
+.dark .bg-indigo-500:hover,
+.dark button.bg-indigo-600:hover,
+.dark button.bg-indigo-500:hover {
+  background-color: #45a4a4 !important;
+  color: #002B36 !important;
+}
+
+/* Tab selector overrides in Dark mode */
+.dark .bg-white.text-indigo-600,
+.dark .bg-white.dark\:bg-\[\#141417\].text-indigo-600 {
+  background-color: #59BFBF !important;
+  color: #002B36 !important;
+  border-color: #333333 !important;
+}
+
+/* Ring utilities inside dark mode */
+.dark .focus\:ring-indigo-500\/20:focus {
+  --tw-ring-color: rgba(89, 191, 191, 0.45) !important;
+}
+
